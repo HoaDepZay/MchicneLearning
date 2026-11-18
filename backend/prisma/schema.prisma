@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id       Int      @id @default(autoincrement())
+  email    String   @unique
+  password String
+  name     String?
+  role     String   @default("DOCTOR")
+}
+
+model Patient {
+  id         Int                 @id @default(autoincrement())
+  name       String
+  age        Int
+  gender     String
+  phone      String?
+  created_at DateTime            @default(now())
+  histories  DiagnosisHistory[]
+}
+
+model DiagnosisHistory {
+  id             Int      @id @default(autoincrement())
+  patientId      Int
+  patient        Patient  @relation(fields: [patientId], references: [id])
+  
+  // Các chỉ số y tế (lưu dạng JSON cho linh hoạt hoặc lưu từng cột)
+  featuresData   String   // Chứa chuỗi JSON của 24 chỉ số
+
+  // Kết quả dự đoán
+  prediction     String   // "CKD" hoặc "Not CKD"
+  confidence     Float    // %
+  shapImportance String?  // JSON string
+  
+  created_at     DateTime @default(now())
+}

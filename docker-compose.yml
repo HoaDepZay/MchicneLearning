@@ -1,0 +1,33 @@
+version: '3.8'
+services:
+  # 1. AI API (FastAPI)
+  ai-api:
+    build: 
+      context: ./ai_service
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    restart: always
+
+  # 2. Web Backend (Node.js)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    depends_on:
+      - ai-api
+    environment:
+      - AI_API_URL=http://ai-api:8000/api/predict
+      - JWT_SECRET=production_secret_key
+
+  # 3. Frontend (React/Nginx)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - backend

@@ -1,0 +1,91 @@
+{
+  "train_size": 320,
+  "test_size": 80,
+  "feature_columns": [
+    "age",
+    "bp",
+    "sg",
+    "al",
+    "su",
+    "rbc",
+    "pc",
+    "pcc",
+    "ba",
+    "bgr",
+    "bu",
+    "sc",
+    "sod",
+    "pot",
+    "hemo",
+    "pcv",
+    "wc",
+    "rc",
+    "htn",
+    "dm",
+    "cad",
+    "appet",
+    "pe",
+    "ane"
+  ],
+  "selected_model": "RandomForestClassifier",
+  "models": {
+    "Random Forest": {
+      "accuracy": 0.9875,
+      "precision": 1.0,
+      "recall": 0.98,
+      "f1_score": 0.9899,
+      "confusion_matrix": [
+        [
+          30,
+          0
+        ],
+        [
+          1,
+          49
+        ]
+      ]
+    },
+    "KNN": {
+      "accuracy": 0.95,
+      "precision": 1.0,
+      "recall": 0.92,
+      "f1_score": 0.9583,
+      "confusion_matrix": [
+        [
+          30,
+          0
+        ],
+        [
+          4,
+          46
+        ]
+      ]
+    }
+  },
+  "top_shap_features": {
+    "sg": 0.09,
+    "hemo": 0.0686,
+    "pcv": 0.0663,
+    "sc": 0.0636,
+    "al": 0.0624,
+    "dm": 0.0319,
+    "htn": 0.0282,
+    "rc": 0.0273,
+    "bgr": 0.0208,
+    "bu": 0.0142,
+    "sod": 0.0135,
+    "appet": 0.0085,
+    "pe": 0.0073,
+    "bp": 0.0052,
+    "pot": 0.0044,
+    "age": 0.0042,
+    "pc": 0.0032,
+    "su": 0.003,
+    "rbc": 0.0027,
+    "ane": 0.0019,
+    "wc": 0.0018,
+    "pcc": 0.0007,
+    "cad": 0.0002,
+    "ba": 0.0
+  }
+}

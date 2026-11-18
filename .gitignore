@@ -1,0 +1,21 @@
+# Node
+node_modules/
+dist/
+
+# Python
+venv/
+env/
+__pycache__/
+*.pyc
+
+# Database
+*.db
+*.sqlite
+dev.db
+dev.db-journal
+
+# Environment
+.env
+
+# MacOS
+.DS_Store
