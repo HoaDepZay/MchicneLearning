@@ -74,7 +74,7 @@ def train_and_evaluate() -> dict:
     print(f"Train samples: {len(X_train)}, Test samples: {len(X_test)}")
     print("Fitting imputers, encoders, and scaler strictly on X_train...")
 
-    # 1. Impute numeric features (fit on train only)
+    # 1. Impute numeric.  features (fit on train only)
     knn_imputer = KNNImputer(n_neighbors=5)
     X_train[NUMERIC_COLS] = knn_imputer.fit_transform(X_train[NUMERIC_COLS])
     X_test[NUMERIC_COLS] = knn_imputer.transform(X_test[NUMERIC_COLS])
